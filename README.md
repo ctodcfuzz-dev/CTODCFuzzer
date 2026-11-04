@@ -87,7 +87,7 @@ The command-line options are described below:
 - `-o`: Directory for storing fuzzing results.
 - `-f`: Directed fuzzers participating in collaborative fuzzing.
 - `--focus`: Execution time allocated to each selected fuzzer (in seconds).(default: 300)
-- `--weight`: Ealuation weight used to update the Thompson sampling distributions.(default: 20)
+- `--weight`: Evaluation weight used to update the Thompson sampling distributions.(default: 20)
 - `--sync_top_k`: Number of top-ranked seeds selected per evaluation metric for seed synchronization.(default: 10)
 - `-T`: Total fuzzing timeout (in seconds).(default: 86400)
 - `-t`: Target vulnerability.
