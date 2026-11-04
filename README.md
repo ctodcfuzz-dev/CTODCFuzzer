@@ -1,20 +1,20 @@
 # CTODCFuzzer
 
-CTODCFuzzer is a **Common Target-Oriented Evaluation-based Directed Collaborative Fuzzing** Framework. It enables multiple directed fuzzers, including AFLGo, WindRanger, and DAFL, to collaboratefor improved target reachability and vulnerability reproduction.
+CTODCFuzzer is a **Common Target-Oriented Evaluation-based Directed Collaborative Fuzzing** Framework. It enables multiple directed fuzzers, including AFLGo, WindRanger, and DAFL, to collaborate for improved target reachability and vulnerability reproduction.
 
 ## Installing
 
 ### Required system packages
 - `docker`
 
-### Build docker image
-First build baseline fuzzers and benchmarks.
+### Build the Docker image
+First, build baseline fuzzers and benchmarks.
 
 ```
 ./docker/build.sh
 ```
 
-Then, build the Docker image containing `CTODCFuzzer` and the required fuzzers and benchmarks::
+Then, build the Docker image containing `CTODCFuzzer` and the required fuzzers and benchmarks:
 
 ```
 ./build.sh
@@ -22,7 +22,7 @@ Then, build the Docker image containing `CTODCFuzzer` and the required fuzzers a
 
 The Docker image name and tag can be configured in the corresponding `build.sh` scripts.
 
-If necessary, adjust`_UID` and `GID` in build.sh to avoid permission issues with Docker-mounted volumes.
+If necessary, adjust `_UID` and `GID` in build.sh to avoid permission issues with Docker-mounted volumes.
 
 ### Increase inotify limits
 
@@ -41,9 +41,10 @@ fs.inotify.max_user_watches=524288
 ```
 
 ## Running
-### Launching a docker container
+### Launching a Docker container
 
 Launch the Docker container using:
+
 ```sh
 docker run --rm --privileged -it ctodcfuzzer /bin/bash
 ```
@@ -62,22 +63,22 @@ Ensure that the fuzzing output directory is located under `/work/ctodcfuzzer` to
 
 ### Initialization
 
-After entering the docker container, run the following commands; it will setup necessary parameters for fuzzing and create the cgroups.
+After entering the docker container, run the following commands; this sets up the necessary parameters for fuzzing and create the cgroups.
 
 ```sh
 sudo /init.sh
 ```
 
 #### Cgroups V2
-For a system that is using cgroup v2, a manual downgrade to v1 is necessary. This can be done by adding `systemd.unified_cgroup_hierarchy=0` to the kernel command line (e.g., via /etc/default/grub).
+For systems using cgroup v2, a manual downgrade to v1 is necessary. This can be done by adding `systemd.unified_cgroup_hierarchy=0` to the kernel command line (e.g., via /etc/default/grub).
 
 ### Fuzzing ###
-`CTODCFuzzer`  supports collaborative fuzzing with AFLGo, WindRanger, and DAFL..
-For the complete list of command-line arguments, refer to [cli.py](./ctodcfuzzer/cli.py) .
+`CTODCFuzzer`  supports collaborative fuzzing with AFLGo, WindRanger, and DAFL.
+For the complete list of command-line arguments, refer to [cli.py](./ctodcfuzzer/cli.py).
 
 #### Example ####
 
-The following command runs  `CTODCFuzzer` on the target vulnerability  `swftophp-2016-9829` using `AFLGo`, `WindRanger`, `DAFL`:
+The following command runs  `CTODCFuzzer` on the target vulnerability  `swftophp-2016-9829` using `AFLGo`, `WindRanger`, and `DAFL`:
 
 ```sh
 ctodcfuzzer -o output -f aflgo dafl windranger --focus 300 --weight 20 --sync_top_k 10 -T 86400 -t swftophp-2016-9829
@@ -86,8 +87,8 @@ ctodcfuzzer -o output -f aflgo dafl windranger --focus 300 --weight 20 --sync_to
 The command-line options are described below:
 - `-o`: Directory for storing fuzzing results.
 - `-f`: Directed fuzzers participating in collaborative fuzzing.
-- `--focus`: Execution time allocated to each selected fuzzer (in seconds).(default: 300)
+- `--focus`: Execution time allocated to each selected fuzzer in seconds.(default: 300)
 - `--weight`: Evaluation weight used to update the Thompson sampling distributions.(default: 20)
 - `--sync_top_k`: Number of top-ranked seeds selected per evaluation metric for seed synchronization.(default: 10)
-- `-T`: Total fuzzing timeout (in seconds).(default: 86400)
+- `-T`: Total fuzzing timeout in seconds.(default: 86400)
 - `-t`: Target vulnerability.
